@@ -43,10 +43,18 @@ jobs:
           git add site/data.json
           if git diff --cached --quiet; then
             echo "Data file unchanged"
-          else
-            git commit -m "Auto-refresh World Bank data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push
+            exit 0
           fi
+          git commit -m "Auto-refresh World Bank data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying in 5 seconds"
+            sleep 5
+          done
+          echo "::warning::Could not push refreshed data; continuing with the freshly pulled data in this run."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
