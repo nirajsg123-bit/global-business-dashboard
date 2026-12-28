@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Business Dashboard</title>
+  <meta name="description" content="Business registrations, GDP and sector structure for 182 countries. Live World Bank data, refreshed automatically every 6 hours.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1f3a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c8 9 8 27 0 36M32 14c-8 9-8 27 0 36' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">GB</div>
+          <div>
+            <p class="eyebrow">World Bank Open Data · Live</p>
+            <h1>Global Business Dashboard</h1>
+          </div>
+        </div>
+        <div id="freshness-pill" class="status-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="freshness-text">Checking data…</span>
+        </div>
+      </div>
+      <p class="hero-sub">
+        Business registrations, GDP and sector structure for
+        <strong id="hero-countries">182</strong> countries — pulled from the free
+        World Bank Open Data API and refreshed automatically.
+      </p>
+      <div class="hero-chips" aria-label="Dashboard facts">
+        <span class="hero-chip"><span class="chip-mark" aria-hidden="true"></span>Source: World Bank Open Data</span>
+        <span class="hero-chip">No API key needed</span>
+        <span class="hero-chip">Auto-refresh: every 6 hours</span>
+        <span class="hero-chip" id="hero-updated">Last pull: —</span>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <span><strong>Could not load the data.</strong> <span id="error-message"></span></span>
+      <button id="retry-btn" class="retry-btn" type="button">Try again</button>
+    </div>
+
+    <main>
+      <section class="kpi-grid" id="kpi-grid" aria-label="Key figures">
+        <div class="loading-card">Loading latest figures…</div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="tab-btn active" id="tab-btn-overview" type="button" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="overview">World overview</button>
+        <button class="tab-btn" id="tab-btn-trends" type="button" role="tab" aria-selected="false" aria-controls="tab-trends" data-tab="trends" tabindex="-1">Trends</button>
+        <button class="tab-btn" id="tab-btn-countries" type="button" role="tab" aria-selected="false" aria-controls="tab-countries" data-tab="countries" tabindex="-1">Countries</button>
+        <button class="tab-btn" id="tab-btn-about" type="button" role="tab" aria-selected="false" aria-controls="tab-about" data-tab="about" tabindex="-1">Data &amp; refresh</button>
+      </nav>
+
+      <section class="tab-panel" id="tab-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div class="grid grid-2">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>New businesses by region</h2>
+                <p>Latest reported year per country, summed by region.</p>
+              </div>
+              <span class="tag tag-blue">Registrations</span>
+            </div>
+            <div id="chart-biz-region" class="bars" aria-label="New businesses by region">
+              <div class="placeholder">Loading chart…</div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>GDP by region</h2>
+                <p>Current US dollars, trillions, latest reported year per country.</p>
+              </div>
+              <span class="tag tag-teal">Output</span>
+            </div>
+            <div id="chart-gdp-region" class="bars" aria-label="GDP by region">
+              <div class="placeholder">Loading chart…</div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Sector share of output by region</h2>
+              <p>Agriculture, industry and services as a share of value added.</p>
+            </div>
+            <div class="legend" id="legend-gva" aria-hidden="true"></div>
+          </div>
+          <div id="chart-gva-stack" class="stack-chart" aria-label="Sector share of output by region">
+            <div class="placeholder">Loading chart…</div>
+          </div>
+        </article>
+
+        <div class="grid grid-donut">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Sector share of world output</h2>
+                <p>Average of regional shares of value added.</p>
+              </div>
+            </div>
+            <div id="chart-gva-donut" class="donut-wrap" aria-label="Sector share of world output">
+              <div class="placeholder">Loading chart…</div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Sector share of jobs by region</h2>
+                <p>Employed people by broad sector, share of total employment.</p>
+              </div>
+              <div class="legend" id="legend-emp" aria-hidden="true"></div>
+            </div>
+            <div id="chart-emp-stack" class="stack-chart compact" aria-label="Sector share of jobs by region">
+              <div class="placeholder">Loading chart…</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-trends" role="tabpanel" aria-labelledby="tab-btn-trends" hidden>
+        <div class="grid grid-trend">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Global new business registrations</h2>
+                <p id="trend-note">Sum of reporting countries by calendar year.</p>
+              </div>
+              <span class="tag tag-blue" id="trend-years-tag">2010–2024</span>
+            </div>
+            <div class="chart-scroll">
+              <div id="chart-years" aria-label="Global new business registrations by year">
+                <div class="placeholder">Loading chart…</div>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Countries reporting</h2>
+                <p>How many countries supplied a figure each year.</p>
+              </div>
+            </div>
+            <div class="chart-scroll">
+              <div id="chart-reporting" aria-label="Countries reporting each year">
+                <div class="placeholder">Loading chart…</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Registrations by year</h2>
+              <p>Yearly totals cover only the countries that reported in that year.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="table-years">
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col" class="num">New businesses</th>
+                  <th scope="col" class="num">Countries reporting</th>
+                </tr>
+              </thead>
+              <tbody id="year-rows">
+                <tr><td colspan="3" class="empty-cell">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="tab-countries" role="tabpanel" aria-labelledby="tab-btn-countries" hidden>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Top countries by new business registrations</h2>
+              <p>The 15 largest reporters, from the 36-country table below.</p>
+            </div>
+            <span class="tag tag-blue">Top 15</span>
+          </div>
+          <div id="chart-top-countries" class="bars" aria-label="Top countries by new business registrations">
+            <div class="placeholder">Loading chart…</div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head panel-head-wrap">
+            <div>
+              <h2>Countries by registrations</h2>
+              <p>Click a column heading to sort. Click or hover a row for figures.</p>
+            </div>
+            <div class="controls">
+              <label class="sr-only" for="country-search">Search countries</label>
+              <input id="country-search" type="search" placeholder="Search country or income group" autocomplete="off">
+              <label class="sr-only" for="country-region">Filter by region</label>
+              <select id="country-region">
+                <option value="all">All regions</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap country-table-wrap">
+            <table id="table-countries">
+              <thead>
+                <tr>
+                  <th scope="col" class="sortable" data-sort="country">Country <span class="sort-arrow" aria-hidden="true"></span></th>
+                  <th scope="col" class="sortable" data-sort="region">Region <span class="sort-arrow" aria-hidden="true"></span></th>
+                  <th scope="col" class="sortable" data-sort="income">Income group <span class="sort-arrow" aria-hidden="true"></span></th>
+                  <th scope="col" class="sortable num" data-sort="year">Latest year <span class="sort-arrow" aria-hidden="true"></span></th>
+                  <th scope="col" class="sortable num" data-sort="new_biz">New businesses <span class="sort-arrow" aria-hidden="true"></span></th>
+                  <th scope="col" class="sortable num" data-sort="gdp_bn">GDP (USD bn) <span class="sort-arrow" aria-hidden="true"></span></th>
+                  <th scope="col" class="sortable num" data-sort="srv_emp">Services jobs <span class="sort-arrow" aria-hidden="true"></span></th>
+                </tr>
+              </thead>
+              <tbody id="country-rows">
+                <tr><td colspan="7" class="empty-cell">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" id="countries-count">Loading…</p>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="tab-about" role="tabpanel" aria-labelledby="tab-btn-about" hidden>
+        <div class="grid grid-4">
+          <article class="panel info-card">
+            <div class="info-icon info-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3C9.5 5.7 8.2 8.7 8.2 12S9.5 18.3 12 21"/></svg>
+            </div>
+            <h2>Free data source</h2>
+            <p>The World Bank Open Data API. No key, no cost, no sign-up. Values are published under CC BY 4.0.</p>
+            <a id="link-api" href="https://data.worldbank.org/" target="_blank" rel="noopener">data.worldbank.org <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel info-card">
+            <div class="info-icon info-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+            </div>
+            <h2>Automatic schedule</h2>
+            <p>GitHub Actions runs the pull every 6 hours, at 00:17, 06:17, 12:17 and 18:17 UTC. It also runs when the site code changes.</p>
+            <a id="link-workflow" href="https://github.com/nirajsg123-bit/global-business-dashboard/actions/workflows/refresh.yml" target="_blank" rel="noopener">See workflow runs <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel info-card">
+            <div class="info-icon info-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"/><path d="M4 12l8 4.5 8-4.5M4 16.5 12 21l8-4.5"/></svg>
+            </div>
+            <h2>Free hosting</h2>
+            <p>GitHub Pages serves this static site from a public repository. Nothing to pay for and no server to look after.</p>
+            <a id="link-repo" href="https://github.com/nirajsg123-bit/global-business-dashboard" target="_blank" rel="noopener">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="panel info-card">
+            <div class="info-icon info-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+            </div>
+            <h2>10-hour freshness rule</h2>
+            <p>The page checks the pull time each time it opens. If the data is more than 10 hours old, it warns you.</p>
+            <span id="data-status" class="status-inline">Checking…</span>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>How this dashboard stays current</h2>
+              <p>From the World Bank's servers to your screen, without you asking.</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h3>1. A scheduled job pulls the numbers</h3>
+            <p>Every 6 hours, the GitHub Actions workflow runs <code>scripts/build_data.py</code>. It downloads eight World Bank indicators for every country, keeps each country's latest reported year, groups the countries into seven regions, and writes <code>site/data.json</code>. The workflow then saves the file and publishes the site again.</p>
+            <h3>2. You always get a timestamp and a warning</h3>
+            <p>The page shows when the data was pulled. If a scheduled run fails, the page keeps the last good numbers and marks them stale once they are more than 10 hours old. Four runs a day leave room for a delayed or failed run before that happens. GitHub can delay scheduled jobs at busy times, so the timestamp is the honest measure of freshness.</p>
+            <h3>3. The World Bank publishes once a year</h3>
+            <p>Most scheduled runs find the same figures and only update the pull time. Numbers change when a country reports a new year. The job still checks on every run, so a new release appears without anyone touching the site.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>What the numbers mean</h2>
+              <p>Read these limits before you compare countries.</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h3>New businesses</h3>
+            <p>Newly registered limited liability corporations, or the local equivalent, in a calendar year (World Bank indicator <code>IC.BUS.NREG</code>). This is one specific type of registration. It does not count every shop, market stall or sole trader.</p>
+            <h3>Countries and years</h3>
+            <p>Every country the World Bank reports is included: <strong id="prose-countries">182</strong> countries supplied registration figures. Each country uses its latest reported year (currently <span id="prose-year-range">2017–2024</span>), so a regional total can mix a few different years. The country table shows the 36 largest reporters by registrations.</p>
+            <h3>GDP and sectors</h3>
+            <p>GDP is in current US dollars (<code>NY.GDP.MKTP.CD</code>). Sector output is value added (<code>NV.AGR/IND/SRV.TOTL.ZS</code>) and jobs are employment by sector (<code>SL.AGR/IND/SRV.EMPL.ZS</code>). Regional shares are weighted by GDP. Sectors are only three broad groups: agriculture, industry and services. A 12-sector or all-business-types breakdown is not in this free global source.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>This pull</h2>
+              <p>Details recorded by the latest successful run.</p>
+            </div>
+          </div>
+          <dl class="run-grid">
+            <div><dt>Data pulled</dt><dd id="data-fetched">—</dd></div>
+            <div><dt>Age when this page opened</dt><dd id="data-age">—</dd></div>
+            <div><dt>Freshness limit</dt><dd id="data-limit">10 hours</dd></div>
+            <div><dt>Next scheduled run</dt><dd id="data-next">—</dd></div>
+            <div><dt>Latest registration year</dt><dd id="data-latest-year">—</dd></div>
+            <div><dt>Countries covered</dt><dd id="data-countries">—</dd></div>
+          </dl>
+          <p class="table-note">If the age is more than 10 hours, a scheduled run has been missed. Check the <a id="link-runs" href="https://github.com/nirajsg123-bit/global-business-dashboard/actions/workflows/refresh.yml" target="_blank" rel="noopener">workflow runs</a>. You can also start a run by hand there.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Global Business Dashboard · Data from <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a> (CC BY 4.0) · Refreshed every 6 hours by GitHub Actions · Hosted free on GitHub Pages.</p>
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <noscript>
+    <div class="noscript">This dashboard needs JavaScript to draw the charts. The raw figures are in <a href="data.json">data.json</a>.</div>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>
