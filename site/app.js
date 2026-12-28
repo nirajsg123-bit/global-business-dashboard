@@ -317,15 +317,19 @@
       .join("");
   }
 
-  function renderLegend(el) {
+  function renderLegend(el, includeResidual = false) {
     if (!el) return;
-    el.innerHTML = SECTORS.map(
+    let html = SECTORS.map(
       (sector) =>
         `<span class="legend-item"><span class="legend-swatch" style="background:${SECTOR_COLORS[sector]}"></span>${sector}</span>`
     ).join("");
+    if (includeResidual) {
+      html += '<span class="legend-item"><span class="legend-swatch" style="background:#cbd5e1"></span>Net taxes &amp; residual</span>';
+    }
+    el.innerHTML = html;
   }
 
-  function renderStacks(el, slices, valueKey, noun) {
+  function renderStacks(el, slices, valueKey, noun, includeResidual = false) {
     if (!el) return;
     const byRegion = new Map();
     slices.forEach((slice) => {
@@ -340,16 +344,26 @@
 
     el.innerHTML = order
       .map((region) => {
-        const segments = byRegion
+        let used = 0;
+        let segments = byRegion
           .get(region)
           .map((slice) => {
             const value = Math.max(0, Number(slice[valueKey]) || 0);
+            used += value;
             const show = value >= 0.075;
             const label = show ? fmtPct(value, 0) : "";
             const tip = region + " · " + slice.sector + ": " + fmtPct(value, 1) + " of " + noun;
             return `<div class="seg seg-${SECTOR_CLASS[slice.sector] || "other"}" style="width:${(value * 100).toFixed(2)}%" data-tip="${esc(tip)}">${esc(label)}</div>`;
           })
           .join("");
+        if (includeResidual) {
+          const residual = Math.max(0, 1 - Math.min(used, 1));
+          if (residual > 0.001) {
+            const show = residual >= 0.055;
+            const tip = region + " · Net taxes & residual: " + fmtPct(residual, 1) + " of " + noun;
+            segments += `<div class="seg seg-other" style="width:${(residual * 100).toFixed(2)}%" data-tip="${esc(tip)}">${show ? esc(fmtPct(residual, 0)) : ""}</div>`;
+          }
+        }
         return `<div class="stack-row">
           <div class="stack-label">${esc(region)}</div>
           <div class="stack-bar" role="img" aria-label="${esc(region + " sector shares")}">${segments}</div>
@@ -363,7 +377,11 @@
     const items = SECTORS.map((sector) => ({
       sector,
       value: avg(slices.filter((slice) => slice.sector === sector), "gva_share") || 0,
+      color: SECTOR_COLORS[sector],
     }));
+    const sectorTotal = sum(items, "value");
+    const residual = Math.max(0, 1 - Math.min(sectorTotal, 1));
+    if (residual > 0.001) items.push({ sector: "Net taxes & residual", value: residual, color: "#cbd5e1" });
     const total = sum(items, "value") || 1;
     const radius = 68;
     const circumference = 2 * Math.PI * radius;
@@ -371,7 +389,7 @@
     let arcs = "";
     items.forEach((item) => {
       const length = (item.value / total) * circumference;
-      arcs += `<circle class="donut-seg" cx="100" cy="100" r="${radius}" fill="none" stroke="${SECTOR_COLORS[item.sector]}" stroke-width="26" stroke-dasharray="${length.toFixed(2)} ${(circumference - length).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 100 100)" data-tip="${esc(item.sector + ": " + fmtPct(item.value, 1) + " of world output (average of regions)")}"/>`;
+      arcs += `<circle class="donut-seg" cx="100" cy="100" r="${radius}" fill="none" stroke="${item.color}" stroke-width="26" stroke-dasharray="${length.toFixed(2)} ${(circumference - length).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 100 100)" data-tip="${esc(item.sector + ": " + fmtPct(item.value, 1) + " of world output (average of regions)")}"/>`;
       offset += length;
     });
     const services = items.find((item) => item.sector === "Services") || { value: 0 };
@@ -391,7 +409,7 @@
         ${items
           .map(
             (item) => `<div class="donut-legend-row" data-tip="${esc(item.sector + ": " + fmtPct(item.value, 1) + " of world output")}">
-              <span class="legend-swatch" style="background:${SECTOR_COLORS[item.sector]}"></span>
+              <span class="legend-swatch" style="background:${item.color}"></span>
               <span class="donut-legend-name">${item.sector}</span>
               <span class="donut-legend-val">${esc(fmtPct(item.value, 1))}</span>
             </div>`
@@ -759,8 +777,8 @@
     renderFreshness();
     renderKpis(data);
 
-    renderLegend($("#legend-gva"));
-    renderLegend($("#legend-emp"));
+    renderLegend($("#legend-gva"), true);
+    renderLegend($("#legend-emp"), false);
 
     renderBars($("#chart-biz-region"), data.regions || [], "region", "new_biz", {
       color: "blue",
@@ -774,9 +792,9 @@
       tip: (row) => `${row.region}: $${fmt1(row.gdp_tn)} trillion GDP`,
     });
 
-    renderStacks($("#chart-gva-stack"), data.slices || [], "gva_share", "output");
+    renderStacks($("#chart-gva-stack"), data.slices || [], "gva_share", "output", true);
     renderDonut($("#chart-gva-donut"), data.slices || []);
-    renderStacks($("#chart-emp-stack"), data.slices || [], "emp_share", "jobs");
+    renderStacks($("#chart-emp-stack"), data.slices || [], "emp_share", "jobs", false);
 
     renderTrends(data);
     renderCountries(data);
