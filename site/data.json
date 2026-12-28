@@ -1,0 +1,627 @@
+{
+ "meta": {
+  "title": "Global Business Dashboard",
+  "fetchedAt": "2026-12-28T04:54:13Z",
+  "staleAfterHours": 10,
+  "refreshHours": 6,
+  "source": "World Bank Open Data API",
+  "sourceUrl": "https://data.worldbank.org/",
+  "apiUrl": "https://api.worldbank.org/v2",
+  "license": "CC BY 4.0",
+  "repo": "nirajsg123-bit/global-business-dashboard",
+  "workflowFile": "refresh.yml",
+  "latestRegistrationYear": 2024,
+  "totalNewBusinesses": 7684048,
+  "countriesCovered": 182
+ },
+ "regions": [
+  {
+   "region": "East Asia & Pacific",
+   "new_biz": 1585817,
+   "gdp_tn": 32.73,
+   "agr_gva": 0.0564,
+   "ind_gva": 0.3288,
+   "srv_gva": 0.6004,
+   "agr_emp": 0.1658,
+   "srv_emp": 0.5555,
+   "countries": 29
+  },
+  {
+   "region": "Europe & Central Asia",
+   "new_biz": 2716356,
+   "gdp_tn": 32.38,
+   "agr_gva": 0.0201,
+   "ind_gva": 0.2267,
+   "srv_gva": 0.6531,
+   "agr_emp": 0.0387,
+   "srv_emp": 0.7376,
+   "countries": 50
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "new_biz": 1544096,
+   "gdp_tn": 7.33,
+   "agr_gva": 0.056,
+   "ind_gva": 0.2567,
+   "srv_gva": 0.5867,
+   "agr_emp": 0.111,
+   "srv_emp": 0.6797,
+   "countries": 34
+  },
+  {
+   "region": "Middle East & N. Africa",
+   "new_biz": 422004,
+   "gdp_tn": 5.27,
+   "agr_gva": 0.0678,
+   "ind_gva": 0.3574,
+   "srv_gva": 0.5428,
+   "agr_emp": 0.0882,
+   "srv_emp": 0.6489,
+   "countries": 19
+  },
+  {
+   "region": "North America",
+   "new_biz": 131783,
+   "gdp_tn": 33.1,
+   "agr_gva": 0.0101,
+   "ind_gva": 0.1804,
+   "srv_gva": 0.7728,
+   "agr_emp": 0.015,
+   "srv_emp": 0.796,
+   "countries": 1
+  },
+  {
+   "region": "South Asia",
+   "new_biz": 226351,
+   "gdp_tn": 4.53,
+   "agr_gva": 0.1586,
+   "ind_gva": 0.2598,
+   "srv_gva": 0.4964,
+   "agr_emp": 0.4127,
+   "srv_emp": 0.3365,
+   "countries": 6
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "new_biz": 1057641,
+   "gdp_tn": 2.27,
+   "agr_gva": 0.1808,
+   "ind_gva": 0.2527,
+   "srv_gva": 0.5081,
+   "agr_emp": 0.3853,
+   "srv_emp": 0.4704,
+   "countries": 43
+  }
+ ],
+ "slices": [
+  {
+   "region": "East Asia & Pacific",
+   "sector": "Agriculture",
+   "gva_share": 0.0564,
+   "emp_share": 0.1658
+  },
+  {
+   "region": "East Asia & Pacific",
+   "sector": "Industry",
+   "gva_share": 0.3288,
+   "emp_share": 0.2787
+  },
+  {
+   "region": "East Asia & Pacific",
+   "sector": "Services",
+   "gva_share": 0.6004,
+   "emp_share": 0.5555
+  },
+  {
+   "region": "Europe & Central Asia",
+   "sector": "Agriculture",
+   "gva_share": 0.0201,
+   "emp_share": 0.0387
+  },
+  {
+   "region": "Europe & Central Asia",
+   "sector": "Industry",
+   "gva_share": 0.2267,
+   "emp_share": 0.2237
+  },
+  {
+   "region": "Europe & Central Asia",
+   "sector": "Services",
+   "gva_share": 0.6531,
+   "emp_share": 0.7376
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "sector": "Agriculture",
+   "gva_share": 0.056,
+   "emp_share": 0.111
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "sector": "Industry",
+   "gva_share": 0.2567,
+   "emp_share": 0.2094
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "sector": "Services",
+   "gva_share": 0.5867,
+   "emp_share": 0.6797
+  },
+  {
+   "region": "Middle East & N. Africa",
+   "sector": "Agriculture",
+   "gva_share": 0.0678,
+   "emp_share": 0.0882
+  },
+  {
+   "region": "Middle East & N. Africa",
+   "sector": "Industry",
+   "gva_share": 0.3574,
+   "emp_share": 0.2629
+  },
+  {
+   "region": "Middle East & N. Africa",
+   "sector": "Services",
+   "gva_share": 0.5428,
+   "emp_share": 0.6489
+  },
+  {
+   "region": "North America",
+   "sector": "Agriculture",
+   "gva_share": 0.0101,
+   "emp_share": 0.015
+  },
+  {
+   "region": "North America",
+   "sector": "Industry",
+   "gva_share": 0.1804,
+   "emp_share": 0.189
+  },
+  {
+   "region": "North America",
+   "sector": "Services",
+   "gva_share": 0.7728,
+   "emp_share": 0.796
+  },
+  {
+   "region": "South Asia",
+   "sector": "Agriculture",
+   "gva_share": 0.1586,
+   "emp_share": 0.4127
+  },
+  {
+   "region": "South Asia",
+   "sector": "Industry",
+   "gva_share": 0.2598,
+   "emp_share": 0.2508
+  },
+  {
+   "region": "South Asia",
+   "sector": "Services",
+   "gva_share": 0.4964,
+   "emp_share": 0.3365
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "sector": "Agriculture",
+   "gva_share": 0.1808,
+   "emp_share": 0.3853
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "sector": "Industry",
+   "gva_share": 0.2527,
+   "emp_share": 0.1444
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "sector": "Services",
+   "gva_share": 0.5081,
+   "emp_share": 0.4704
+  }
+ ],
+ "years": [
+  {
+   "year": "2010",
+   "new_biz": 3574939,
+   "countries": 146
+  },
+  {
+   "year": "2011",
+   "new_biz": 3782853,
+   "countries": 150
+  },
+  {
+   "year": "2012",
+   "new_biz": 4158732,
+   "countries": 153
+  },
+  {
+   "year": "2013",
+   "new_biz": 4473506,
+   "countries": 160
+  },
+  {
+   "year": "2014",
+   "new_biz": 4688950,
+   "countries": 164
+  },
+  {
+   "year": "2015",
+   "new_biz": 4981864,
+   "countries": 166
+  },
+  {
+   "year": "2016",
+   "new_biz": 5305313,
+   "countries": 169
+  },
+  {
+   "year": "2017",
+   "new_biz": 5544013,
+   "countries": 171
+  },
+  {
+   "year": "2018",
+   "new_biz": 5746618,
+   "countries": 173
+  },
+  {
+   "year": "2019",
+   "new_biz": 5835940,
+   "countries": 165
+  },
+  {
+   "year": "2020",
+   "new_biz": 5987075,
+   "countries": 166
+  },
+  {
+   "year": "2021",
+   "new_biz": 6742933,
+   "countries": 150
+  },
+  {
+   "year": "2022",
+   "new_biz": 6869694,
+   "countries": 154
+  },
+  {
+   "year": "2023",
+   "new_biz": 6833740,
+   "countries": 140
+  },
+  {
+   "year": "2024",
+   "new_biz": 6772020,
+   "countries": 134
+  }
+ ],
+ "countries": [
+  {
+   "country": "Brazil",
+   "region": "Latin America & Caribbean",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 979211,
+   "gdp_bn": 2279.9,
+   "srv_emp": 0.722
+  },
+  {
+   "country": "United Kingdom",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 841138,
+   "gdp_bn": 4008.8,
+   "srv_emp": 0.832
+  },
+  {
+   "country": "South Africa",
+   "region": "Sub-Saharan Africa",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 494475,
+   "gdp_bn": 449.7,
+   "srv_emp": 0.738
+  },
+  {
+   "country": "Australia",
+   "region": "East Asia & Pacific",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 316561,
+   "gdp_bn": 1804.9,
+   "srv_emp": 0.785
+  },
+  {
+   "country": "China",
+   "region": "East Asia & Pacific",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 286640,
+   "gdp_bn": 19498.0,
+   "srv_emp": 0.465
+  },
+  {
+   "country": "France",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 286548,
+   "gdp_bn": 3379.8,
+   "srv_emp": 0.783
+  },
+  {
+   "country": "Russian Federation",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 214957,
+   "gdp_bn": 2561.3,
+   "srv_emp": 0.691
+  },
+  {
+   "country": "Indonesia",
+   "region": "East Asia & Pacific",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 182200,
+   "gdp_bn": 1445.6,
+   "srv_emp": 0.502
+  },
+  {
+   "country": "India",
+   "region": "South Asia",
+   "income": "Lower middle income",
+   "year": "2024",
+   "new_biz": 173712,
+   "gdp_bn": 3909.0,
+   "srv_emp": 0.326
+  },
+  {
+   "country": "Hong Kong SAR, China",
+   "region": "East Asia & Pacific",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 145053,
+   "gdp_bn": 427.1,
+   "srv_emp": 0.858
+  },
+  {
+   "country": "Saudi Arabia",
+   "region": "Middle East & N. Africa",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 141067,
+   "gdp_bn": 1273.6,
+   "srv_emp": 0.744
+  },
+  {
+   "country": "Nigeria",
+   "region": "Sub-Saharan Africa",
+   "income": "Lower middle income",
+   "year": "2022",
+   "new_biz": 136961,
+   "gdp_bn": 290.8,
+   "srv_emp": 0.495
+  },
+  {
+   "country": "Viet Nam",
+   "region": "East Asia & Pacific",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 136757,
+   "gdp_bn": 514.7,
+   "srv_emp": 0.401
+  },
+  {
+   "country": "Canada",
+   "region": "North America",
+   "income": "High income",
+   "year": "2022",
+   "new_biz": 131783,
+   "gdp_bn": 2321.2,
+   "srv_emp": 0.801
+  },
+  {
+   "country": "Korea, Rep.",
+   "region": "East Asia & Pacific",
+   "income": "High income",
+   "year": "2023",
+   "new_biz": 128455,
+   "gdp_bn": 1881.7,
+   "srv_emp": 0.715
+  },
+  {
+   "country": "Chile",
+   "region": "Latin America & Caribbean",
+   "income": "High income",
+   "year": "2023",
+   "new_biz": 123159,
+   "gdp_bn": 357.4,
+   "srv_emp": 0.724
+  },
+  {
+   "country": "Spain",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 118193,
+   "gdp_bn": 1909.7,
+   "srv_emp": 0.768
+  },
+  {
+   "country": "Italy",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 115689,
+   "gdp_bn": 2559.4,
+   "srv_emp": 0.702
+  },
+  {
+   "country": "Turkiye",
+   "region": "Europe & Central Asia",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 115401,
+   "gdp_bn": 1602.9,
+   "srv_emp": 0.585
+  },
+  {
+   "country": "Peru",
+   "region": "Latin America & Caribbean",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 111997,
+   "gdp_bn": 334.9,
+   "srv_emp": 0.601
+  },
+  {
+   "country": "Romania",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 91649,
+   "gdp_bn": 431.7,
+   "srv_emp": 0.565
+  },
+  {
+   "country": "Thailand",
+   "region": "East Asia & Pacific",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 87596,
+   "gdp_bn": 576.9,
+   "srv_emp": 0.492
+  },
+  {
+   "country": "Mexico",
+   "region": "Latin America & Caribbean",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 83950,
+   "gdp_bn": 1835.0,
+   "srv_emp": 0.641
+  },
+  {
+   "country": "Colombia",
+   "region": "Latin America & Caribbean",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 82208,
+   "gdp_bn": 457.1,
+   "srv_emp": 0.658
+  },
+  {
+   "country": "Germany",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 75775,
+   "gdp_bn": 5118.5,
+   "srv_emp": 0.73
+  },
+  {
+   "country": "Portugal",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 73740,
+   "gdp_bn": 348.6,
+   "srv_emp": 0.727
+  },
+  {
+   "country": "Morocco",
+   "region": "Middle East & N. Africa",
+   "income": "Lower middle income",
+   "year": "2024",
+   "new_biz": 67138,
+   "gdp_bn": 184.0,
+   "srv_emp": 0.483
+  },
+  {
+   "country": "Uzbekistan",
+   "region": "Europe & Central Asia",
+   "income": "Lower middle income",
+   "year": "2024",
+   "new_biz": 64020,
+   "gdp_bn": 169.1,
+   "srv_emp": 0.502
+  },
+  {
+   "country": "Malaysia",
+   "region": "East Asia & Pacific",
+   "income": "Upper middle income",
+   "year": "2024",
+   "new_biz": 59611,
+   "gdp_bn": 472.7,
+   "srv_emp": 0.649
+  },
+  {
+   "country": "Kenya",
+   "region": "Sub-Saharan Africa",
+   "income": "Lower middle income",
+   "year": "2024",
+   "new_biz": 58919,
+   "gdp_bn": 135.9,
+   "srv_emp": 0.417
+  },
+  {
+   "country": "Poland",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 56520,
+   "gdp_bn": 1041.2,
+   "srv_emp": 0.638
+  },
+  {
+   "country": "New Zealand",
+   "region": "East Asia & Pacific",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 55417,
+   "gdp_bn": 264.1,
+   "srv_emp": 0.746
+  },
+  {
+   "country": "Singapore",
+   "region": "East Asia & Pacific",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 52248,
+   "gdp_bn": 603.9,
+   "srv_emp": 0.859
+  },
+  {
+   "country": "Ukraine",
+   "region": "Europe & Central Asia",
+   "income": "Upper middle income",
+   "year": "2017",
+   "new_biz": 51349,
+   "gdp_bn": 214.2,
+   "srv_emp": 0.607
+  },
+  {
+   "country": "Sweden",
+   "region": "Europe & Central Asia",
+   "income": "High income",
+   "year": "2024",
+   "new_biz": 46622,
+   "gdp_bn": 676.5,
+   "srv_emp": 0.814
+  },
+  {
+   "country": "Ethiopia",
+   "region": "Sub-Saharan Africa",
+   "income": "Low income",
+   "year": "2024",
+   "new_biz": 46274,
+   "gdp_bn": 126.4,
+   "srv_emp": 0.334
+  }
+ ]
+}
