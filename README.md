@@ -39,5 +39,7 @@ Then open http://localhost:8000.
   or sole trader.
 - Sectors are three broad groups: agriculture, industry and services. Regional
   shares are weighted by GDP; each country uses its latest reported year.
+- Value added by the three sectors can add up to less than 100% of GDP. The
+  charts show the grey remainder as net taxes and residual.
 - `site/data.json` keeps the top 36 countries by new business registrations;
   region totals and world figures cover all reporting countries.
